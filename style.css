@@ -1,0 +1,380 @@
+@import url('https://fonts.googleapis.com/css2?family=Josefin+Sans:wght@300;400;500&display=swap');
+
+:root {
+    --font-family: 'Josefin Sans', sans-serif;
+    
+    /* Light Mode - Red & Black Theme */
+    --bg-gradient-light: linear-gradient(145deg, #e0e0e0, #f0f0f0);
+    --glass-bg-light: #e0e0e0;
+    --text-color-light: #1a1a1a;
+    --button-shadow-light: 5px 5px 10px #bebebe, -5px -5px 10px #ffffff;
+    --button-inset-shadow-light: inset 3px 3px 7px #bebebe, inset -3px -3px 7px #ffffff;
+    --operator-color-light: #ff4757;
+    --equals-color-light: #ff4757;
+
+    /* Dark Mode - Red & Black Theme */
+    --bg-gradient-dark: linear-gradient(145deg, #1a1a1a, #2a2a2a);
+    --glass-bg-dark: #222222;
+    --text-color-dark: #f0f0f0;
+    --button-shadow-dark: 5px 5px 10px #161616, -5px -5px 10px #2e2e2e;
+    --button-inset-shadow-dark: inset 3px 3px 7px #161616, inset -3px -3px 7px #2e2e2e;
+    --operator-color-dark: #ff4757;
+    --equals-color-dark: #ff4757;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+    font-family: var(--font-family);
+    background: var(--bg-gradient-light);
+    transition: background 0.5s ease;
+    flex-direction: column; /* Allow vertical stacking if needed */
+}
+
+body.dark-mode {
+    background: var(--bg-gradient-dark);
+}
+
+.calculator-container {
+    display: flex;
+    gap: 30px;
+    align-items: flex-start;
+}
+
+.theme-switcher {
+    position: absolute;
+    top: 30px;
+    right: 30px;
+    z-index: 10;
+}
+
+.theme-switcher button {
+    padding: 10px 20px;
+    border: none;
+    border-radius: 20px;
+    cursor: pointer;
+    font-family: var(--font-family);
+    font-weight: 500;
+    transition: all 0.3s ease;
+    background: var(--glass-bg-light);
+    box-shadow: var(--button-shadow-light);
+    color: var(--text-color-light);
+    margin: 0 5px;
+}
+
+body.dark-mode .theme-switcher button {
+    background: var(--glass-bg-dark);
+    box-shadow: var(--button-shadow-dark);
+    color: var(--text-color-dark);
+}
+
+.theme-switcher button:active {
+    box-shadow: var(--button-inset-shadow-light);
+}
+
+body.dark-mode .theme-switcher button:active {
+    box-shadow: var(--button-inset-shadow-dark);
+}
+
+#light-mode-btn {
+    background-color: var(--glass-bg-light);
+    color: var(--text-color-light);
+}
+
+#dark-mode-btn {
+    background-color: var(--glass-bg-dark);
+    color: var(--text-color-dark);
+}
+
+.calculator {
+    width: 380px;
+    padding: 30px;
+    border-radius: 30px;
+    background: var(--glass-bg-light);
+    box-shadow: var(--button-shadow-light);
+    transition: all 0.4s ease;
+}
+
+body.dark-mode .calculator {
+    background: var(--glass-bg-dark);
+    box-shadow: var(--button-shadow-dark);
+}
+
+.calculator-display {
+    width: 100%;
+    height: 90px;
+    margin-bottom: 25px;
+    border: none;
+    border-radius: 20px;
+    background: var(--glass-bg-light);
+    box-shadow: var(--button-inset-shadow-light);
+    text-align: right;
+    font-size: 3.2em;
+    font-weight: 300;
+    padding: 0 25px;
+    box-sizing: border-box;
+    color: var(--text-color-light);
+    transition: all 0.3s ease;
+}
+
+body.dark-mode .calculator-display {
+    background: var(--glass-bg-dark);
+    box-shadow: var(--button-inset-shadow-dark);
+    color: var(--text-color-dark);
+}
+
+.calculator-buttons {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 20px;
+}
+
+.calculator-buttons button {
+    height: 70px;
+    width: 70px;
+    border: none;
+    border-radius: 50%;
+    font-size: 1.5em;
+    font-family: var(--font-family);
+    font-weight: 400;
+    cursor: pointer;
+    background: var(--glass-bg-light);
+    box-shadow: var(--button-shadow-light);
+    color: var(--text-color-light);
+    transition: all 0.2s ease;
+    position: relative;
+    overflow: hidden;
+}
+
+body.dark-mode .calculator-buttons button {
+    background: var(--glass-bg-dark);
+    box-shadow: var(--button-shadow-dark);
+    color: var(--text-color-dark);
+}
+
+.calculator-buttons button:active {
+    box-shadow: var(--button-inset-shadow-light);
+    font-size: 1.4em; /* Slightly shrink text on press */
+}
+
+body.dark-mode .calculator-buttons button:active {
+    box-shadow: var(--button-inset-shadow-dark);
+}
+
+.calculator-buttons .operator {
+    color: var(--operator-color-light);
+    font-weight: 500;
+}
+
+body.dark-mode .calculator-buttons .operator {
+    color: var(--operator-color-dark);
+}
+
+.calculator-buttons .equals {
+    grid-column: span 2;
+    width: 100%;
+    border-radius: 35px;
+    background-color: var(--equals-color-light);
+    color: #fff;
+    border: none;
+    box-shadow: var(--button-shadow-light);
+}
+
+body.dark-mode .calculator-buttons .equals {
+    background-color: var(--equals-color-dark);
+    box-shadow: var(--button-shadow-dark);
+}
+
+.calculator-buttons .equals:active {
+    box-shadow: var(--button-inset-shadow-light);
+}
+
+body.dark-mode .calculator-buttons .equals:active {
+    box-shadow: var(--button-inset-shadow-dark);
+}
+
+.history-panel {
+    width: 250px;
+    padding: 20px;
+    border-radius: 20px;
+    background: var(--glass-bg-light);
+    box-shadow: var(--button-shadow-light);
+    transition: all 0.4s ease;
+    color: var(--text-color-light);
+}
+
+body.dark-mode .history-panel {
+    background: var(--glass-bg-dark);
+    box-shadow: var(--button-shadow-dark);
+    color: var(--text-color-dark);
+}
+
+@keyframes pulse {
+    0% { transform: scale(1); opacity: 1; }
+    50% { transform: scale(1.03); opacity: 0.9; }
+    100% { transform: scale(1); opacity: 1; }
+}
+
+.history-panel h2 {
+    text-align: center;
+    margin-bottom: 10px;
+    font-weight: 600;
+    color: var(--operator-color-light);
+    animation: pulse 2s infinite ease-in-out;
+}
+
+body.dark-mode .history-panel h2 {
+    color: var(--operator-color-dark);
+}
+
+.history-panel h3 {
+    text-align: center;
+    margin-bottom: 15px;
+    font-weight: 500;
+}
+
+.history-display {
+    min-height: 150px;
+    max-height: 300px;
+    overflow-y: auto;
+    background: var(--glass-bg-light);
+    box-shadow: var(--button-inset-shadow-light);
+    border-radius: 10px;
+    padding: 10px;
+    margin-bottom: 15px;
+    font-size: 0.9em;
+    word-wrap: break-word;
+}
+
+body.dark-mode .history-display {
+    background: var(--glass-bg-dark);
+    box-shadow: var(--button-inset-shadow-dark);
+}
+
+.history-item {
+    padding: 5px 0;
+    border-bottom: 1px solid rgba(0, 0, 0, 0.1);
+    cursor: pointer;
+}
+
+.history-item:last-child {
+    border-bottom: none;
+}
+
+.history-item:hover {
+    background-color: rgba(0, 0, 0, 0.05);
+}
+
+body.dark-mode .history-item:hover {
+    background-color: rgba(255, 255, 255, 0.05);
+}
+
+#clear-history-btn {
+    width: 100%;
+    padding: 10px;
+    border: none;
+    border-radius: 15px;
+    background: var(--glass-bg-light);
+    box-shadow: var(--button-shadow-light);
+    color: var(--text-color-light);
+    font-family: var(--font-family);
+    font-weight: 500;
+    cursor: pointer;
+    transition: all 0.2s ease;
+}
+
+body.dark-mode #clear-history-btn {
+    background: var(--glass-bg-dark);
+    box-shadow: var(--button-shadow-dark);
+    color: var(--text-color-dark);
+}
+
+#clear-history-btn:active {
+    box-shadow: var(--button-inset-shadow-light);
+}
+
+body.dark-mode #clear-history-btn:active {
+    box-shadow: var(--button-inset-shadow-dark);
+}
+
+.calculator-buttons .memory {
+    color: var(--operator-color-light);
+    font-weight: 500;
+}
+
+body.dark-mode .calculator-buttons .memory {
+    color: var(--operator-color-dark);
+}
+
+/* Responsive Design */
+@media (max-width: 768px) {
+    .calculator-container {
+        flex-direction: column;
+        align-items: center;
+        gap: 20px;
+    }
+
+    .calculator {
+        width: 90%;
+        max-width: 380px; /* Keep a max-width for consistency */
+        padding: 20px;
+    }
+
+    .history-panel {
+        width: 90%;
+        max-width: 380px; /* Match calculator width */
+    }
+
+    .calculator-buttons {
+        gap: 15px;
+    }
+
+    .calculator-buttons button {
+        height: 60px;
+        width: 60px;
+        font-size: 1.3em;
+    }
+
+    .calculator-display {
+        height: 80px;
+        font-size: 2.8em;
+    }
+}
+
+@media (max-width: 480px) {
+    body {
+        padding: 10px 0;
+    }
+
+    .calculator {
+        padding: 15px;
+        width: 95%;
+    }
+
+    .history-panel {
+        width: 95%;
+    }
+
+    .calculator-buttons {
+        gap: 10px;
+    }
+
+    .calculator-buttons button {
+        height: 55px;
+        width: 55px;
+        font-size: 1.2em;
+    }
+
+    .calculator-display {
+        height: 70px;
+        font-size: 2.5em;
+    }
+}

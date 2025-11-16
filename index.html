@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Scientific Calculator</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Josefin+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <audio id="hover-sound" src="https://cdn.pixabay.com/download/audio/2022/03/15/audio_2b23501e03.mp3" preload="auto"></audio>
+    <div class="theme-switcher">
+        <button id="light-mode-btn">Light Mode</button>
+        <button id="dark-mode-btn">Dark Mode</button>
+    </div>
+    <div class="calculator-container">
+        <div class="calculator">
+            <input type="text" class="calculator-display" id="display" disabled>
+            <div class="calculator-buttons">
+                <!-- Scientific functions -->
+                <button class="operator" data-value="sin">sin</button>
+                <button class="operator" data-value="cos">cos</button>
+                <button class="operator" data-value="tan">tan</button>
+                <button class="operator" data-value="sqrt">√</button>
+                <button class="operator" data-value="pow">x^y</button>
+                <button class="operator" data-value="log">log</button>
+                <button class="operator" data-value="ln">ln</button>
+                <button class="operator" data-value="pi">π</button>
+                <button class="operator" data-value="e">e</button>
+                <button class="operator" data-value="(">(</button>
+                <button class="operator" data-value=")">)</button>
+                <button class="operator" data-value="!">x!</button>
+
+                <!-- Memory functions -->
+                <button class="memory" data-value="mc">MC</button>
+                <button class="memory" data-value="m+">M+</button>
+                <button class="memory" data-value="m-">M-</button>
+                <button class="memory" data-value="mr">MR</button>
+
+                <!-- Basic calculator buttons -->
+                <button class="clear" data-value="C">C</button>
+                <button class="backspace" data-value="DEL">DEL</button>
+                <button class="operator" data-value="/">/</button>
+                <button class="operator" data-value="*">*</button>
+
+                <button data-value="7">7</button>
+                <button data-value="8">8</button>
+                <button data-value="9">9</button>
+                <button class="operator" data-value="-">-</button>
+
+                <button data-value="4">4</button>
+                <button data-value="5">5</button>
+                <button data-value="6">6</button>
+                <button class="operator" data-value="+">+</button>
+
+                <button data-value="1">1</button>
+                <button data-value="2">2</button>
+                <button data-value="3">3</button>
+                <button class="equals" data-value="=">=</button>
+
+                <button data-value="0">0</button>
+                <button data-value=".">.</button>
+            </div>
+        </div>
+        <div class="history-panel">
+            <h2>DAWOOD KHAN SAIN</h2>
+            <h3>History</h3>
+            <div class="history-display" id="history-display"></div>
+            <button id="clear-history-btn">Clear History</button>
+        </div>
+    </div>
+    <script src="script.js"></script>
+</body>
+</html>
